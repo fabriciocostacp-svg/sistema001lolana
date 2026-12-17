@@ -1,80 +1,83 @@
-# 📊 Lolana Laundry Hub — Dashboard Edition
+# Lolana Laundry Hub — Dashboard Edition
+
+Sistema de gestão para lavanderia: do recebimento da roupa na balança até a retirada, passando por lavagem, secagem e passadoria, com cupom impresso, aviso no WhatsApp e painel de faturamento.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fabriciocostacp-svg/sistema001lolana/main/public/lolana.png" alt="Lolana Laundry Hub" width="220" />
+  <img src="public/lolana.png" alt="Lolana Lavanderia" width="200" />
 </p>
 
-<p align="center">
-  <strong>Versão evoluída do sistema de gestão para lavanderia, com dashboard e módulos operacionais.</strong>
-</p>
+> Esta é a versão mais completa do sistema. A versão inicial está em [lolana-laundry-hub](https://github.com/fabriciocostacp-svg/lolana-laundry-hub).
 
 ---
 
-## 📌 Sobre o projeto
+## O problema
 
-O **Lolana Laundry Hub — Dashboard Edition** é uma evolução do sistema original, desenvolvido para centralizar informações importantes da lavanderia em um painel moderno e organizado.
+A lavanderia controlava pedidos em caderno: peso anotado à mão, sem saber quais peças estavam prontas, quem já tinha pago e quanto havia a receber. O sistema troca o caderno por um fluxo único no balcão, usado por mais de um funcionário, cada um com suas permissões.
 
-A aplicação reúne autenticação, dashboard e módulos para clientes, serviços, pedidos e funcionários, com integração ao Supabase e navegação protegida.
+## Funcionalidades
 
-## 🚀 Funcionalidades
+**Pedidos**
+- Lançamento por peso, com leitura da balança em formato brasileiro (`3,25`, `1.234,56`, `3200` g)
+- Acompanhamento por etapa: lavando, passando, secando e pronto
+- Controle de pagamento e retirada (pago e retirado, retirado para pagar depois)
+- Cupom do pedido para impressão, com CPF/CNPJ opcional
+- Ao marcar como pronto, abre o WhatsApp do cliente com o aviso e o valor do pedido
 
-- 📊 Dashboard com visão geral da operação
-- 🔐 Login e rotas protegidas
-- 👥 Cadastro e gerenciamento de clientes
-- 🧼 Cadastro e gerenciamento de serviços
-- 📦 Controle de pedidos
-- 👨‍💼 Gerenciamento de funcionários
-- 💾 Persistência de dados
-- 📱 Interface responsiva
-- 🔄 Navegação entre módulos com React Router
-- ⚡ Consulta e atualização de dados com TanStack Query
+**Gestão**
+- Dashboard com total de clientes e pedidos, pedidos por etapa, faturamento recebido e valores a receber
+- Cadastro de clientes (com preenchimento de endereço pelo CEP), serviços e preços
+- Funcionários com permissões individuais: dar desconto, cobrar taxa, permitir pagamento posterior, acesso de administrador
+- Exportação de backup em CSV
 
-## 🛠️ Tecnologias
+## Segurança
 
-`React` · `TypeScript` · `Vite` · `Tailwind CSS` · `shadcn/ui` · `Supabase` · `React Router` · `TanStack Query` · `Vitest` · `Git` · `GitHub`
+Como o sistema guarda dados pessoais de clientes, a segurança foi tratada no back-end, não só na interface:
 
-## 🎯 Objetivo
+- Login próprio dos funcionários feito em **Supabase Edge Functions**, com senhas em **bcrypt** e token de sessão
+- **Limite de tentativas de login** por IP
+- Operações sensíveis passam por uma API protegida (`secure-api`), que valida a sessão antes de acessar o banco
+- CPF/CNPJ mascarado no cupom impresso e textos do cupom sanitizados com DOMPurify contra XSS
+- Validação de formulários com Zod e React Hook Form
 
-O objetivo desta versão é oferecer uma visão mais completa da operação da lavanderia, permitindo acompanhar informações por meio de um painel central e acessar módulos específicos de gerenciamento.
+## Tecnologias
 
-Este projeto demonstra uma evolução prática em arquitetura de aplicações React, organização de componentes e integração com banco de dados.
+| Camada | Tecnologias |
+|---|---|
+| Front-end | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
+| Dados e estado | TanStack Query, Zustand, React Router |
+| Back-end | Supabase (PostgreSQL, Edge Functions em Deno), bcrypt |
+| Qualidade | ESLint, Vitest |
 
-## 📚 Conhecimentos aplicados
+## Arquitetura
 
-- Arquitetura de aplicações React
-- Componentização
-- Dashboard administrativo
-- Rotas protegidas
-- Autenticação
-- CRUD
-- Integração com banco de dados
-- Gerenciamento de estado e dados assíncronos
-- TypeScript
-- Interface responsiva
-- Versionamento com Git e GitHub
+```
+React (SPA)
+  ├── TanStack Query ──► hooks por domínio (usePedidos, useClientes, useServicos, useFuncionarios)
+  │                          │
+  │                          ▼
+  └────────────────► Supabase Edge Functions
+                       ├── auth-login / auth-validate / auth-logout / auth-reset-password
+                       ├── admin-funcionarios
+                       └── secure-api ──► PostgreSQL (migrations versionadas em supabase/migrations)
+```
 
-## ▶️ Como executar localmente
+## Como rodar localmente
+
+Requisitos: Node.js 18 ou superior e um projeto no Supabase.
 
 ```bash
+git clone https://github.com/fabriciocostacp-svg/sistema001lolana.git
+cd sistema001lolana
 npm install
+cp .env.example .env   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
 npm run dev
 ```
 
-Para gerar a versão de produção:
+Para o banco: aplique as migrations de `supabase/migrations` e publique as funções de `supabase/functions` com a CLI do Supabase (`supabase db push` e `supabase functions deploy`).
 
-```bash
-npm run build
-```
+Outros comandos: `npm run build`, `npm run lint`, `npm test`.
 
-## 👨‍💻 Desenvolvedor
+## Autor
 
-**Fabricio Costa Cyrillo Pereira**  
-Estudante de Análise e Desenvolvimento de Sistemas · Desenvolvedor Web Júnior
-
-- 🌐 [FL Conecta Digital](https://flconectadigital.com.br)
-- 💼 [LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9)
-- 🐙 [GitHub](https://github.com/fabriciocostacp-svg)
-
----
-
-> Projeto em evolução contínua, utilizado para estudo e aplicação prática de desenvolvimento de sistemas web modernos.
+**Fabricio Costa** — desenvolvedor web, [FL Conecta Digital](https://flconectadigital.com.br)
+[LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9) · [GitHub](https://github.com/fabriciocostacp-svg)
