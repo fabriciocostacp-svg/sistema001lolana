@@ -37,7 +37,7 @@ Como o sistema guarda dados pessoais de clientes, a segurança foi tratada no ba
 - **Limite de tentativas de login** por IP
 - Operações sensíveis passam por uma API protegida (`secure-api`), que valida a sessão antes de acessar o banco
 - CPF/CNPJ mascarado no cupom impresso e textos do cupom sanitizados com DOMPurify contra XSS
-- Validação de formulários com Zod e React Hook Form
+- Validação dos dados com Zod
 
 ## Tecnologias
 
@@ -46,7 +46,7 @@ Como o sistema guarda dados pessoais de clientes, a segurança foi tratada no ba
 | Front-end | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
 | Dados e estado | TanStack Query, Zustand, React Router |
 | Back-end | Supabase (PostgreSQL, Edge Functions em Deno), bcrypt |
-| Qualidade | ESLint, Vitest |
+| Qualidade | ESLint, Vitest (testes de unidade) |
 
 ## Arquitetura
 
@@ -76,6 +76,17 @@ npm run dev
 Para o banco: aplique as migrations de `supabase/migrations` e publique as funções de `supabase/functions` com a CLI do Supabase (`supabase db push` e `supabase functions deploy`).
 
 Outros comandos: `npm run build`, `npm run lint`, `npm test`.
+
+## Testes
+
+As regras com mais chance de erro têm testes automatizados (Vitest):
+
+- **Leitura da balança** (`src/lib/peso-balanca.test.ts`): quilos x gramas, vírgula e ponto, arredondamento e leituras inválidas
+- **Mascaramento de dados pessoais** (`src/lib/pii-utils.test.ts`): CPF, CNPJ e telefone nunca aparecem completos
+
+```bash
+npm test
+```
 
 ## Autor
 
