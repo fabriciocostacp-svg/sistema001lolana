@@ -8,6 +8,9 @@ Sistema de gestão para lavanderia: do recebimento da roupa na balança até a r
 
 > Esta é a versão mais completa do sistema. A versão inicial está em [lolana-laundry-hub](https://github.com/fabriciocostacp-svg/lolana-laundry-hub).
 
+
+> **Sobre a demo online:** o banco de dados está no plano gratuito do Supabase, que pausa o projeto quando ele fica alguns dias sem uso. Se o login mostrar erro de conexão, a demo está pausada. Para ver o sistema funcionando, [fale comigo pelo LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9).
+
 ---
 
 ## O problema
