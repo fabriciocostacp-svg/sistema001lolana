@@ -9,13 +9,23 @@ Sistema de gestão para lavanderia: do recebimento da roupa na balança até a r
 > Esta é a versão mais completa do sistema. A versão inicial está em [lolana-laundry-hub](https://github.com/fabriciocostacp-svg/lolana-laundry-hub).
 
 
-> **Sobre a demo online:** o banco de dados está no plano gratuito do Supabase, que pausa o projeto quando ele fica alguns dias sem uso. Se o login mostrar erro de conexão, a demo está pausada. Para ver o sistema funcionando, [fale comigo pelo LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9).
+> **Sobre a demo online:** o banco de dados está no plano gratuito do Supabase, que pausa o projeto quando ele fica alguns dias sem uso. Se o login mostrar erro de conexão, a demo está pausada: veja as telas abaixo ou, para uma demonstração ao vivo, [fale comigo pelo LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9).
 
 ---
 
 ## O problema
 
 A lavanderia controlava pedidos em caderno: peso anotado à mão, sem saber quais peças estavam prontas, quem já tinha pago e quanto havia a receber. O sistema troca o caderno por um fluxo único no balcão, usado por mais de um funcionário, cada um com suas permissões.
+
+## Telas
+
+> Capturas feitas com **dados fictícios**.
+
+| Dashboard | Pedidos |
+|---|---|
+| ![Dashboard com totais, faturamento e pedidos por etapa](docs/telas/dashboard.png) | ![Lista de pedidos com etapa, pagamento e ações](docs/telas/pedidos.png) |
+| **Novo pedido com leitura da balança** | **Cupom do pedido** |
+| ![Tela de novo pedido com campo de peso da balança](docs/telas/novo-pedido-balanca.png) | ![Cupom do pedido pronto para imprimir ou enviar no WhatsApp](docs/telas/cupom.png) |
 
 ## Funcionalidades
 
